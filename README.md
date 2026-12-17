@@ -1,19 +1,44 @@
-# React + Vite
+# Movie Call Sheet
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A mobile-friendly React + Vite + Tailwind CSS application for creating and viewing daily movie production call sheets in chronological order.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Dashboard (`src/pages/DashBoard.jsx`)**:
+  - Displays the shoot day's **General Call Time**, **Shoot Date**, and **Location** in a phone-friendly masthead.
+  - Builds a unified **Call Sheet Schedule (In Time Order)** combining the general call, cast call times, scenes, lunch, and estimated wrap, with quick filters (`All`, `Scenes`, `Cast`, and `+ Show Crew`).
+  - Supports **Print / Save PDF** and **Reset Sample Data**.
+- **Navigation (`src/Components/Navbar.jsx`)**:
+  - Responsive desktop and mobile navigation with URL hash syncing (`#dashboard`, `#cast`, `#cast-form`, `#crew`, `#scenes`, `#shoot-details`, `#locations`).
+- **Shoot Day Details (`src/Components/ShootDeatils.jsx`)**:
+  - Enter shoot date, general call time, shoot location, optional milestones, production credits, weather, and safety info (form resets to empty after saving).
+- **Scenes (`src/Components/SceneList.jsx`)**:
+  - Add scenes with scene number, short description, and time (plus optional end time, INT/EXT, set, pages, and cast IDs), cycle scene status (`Scheduled`, `In Progress`, `Shot`), and view them sorted chronologically.
+- **Cast & Cast Form (`src/Components/Cast.jsx`, `src/Components/CastFrom.jsx`)**:
+  - Add or edit cast members with name, character, call time, and optional HMU/wardrobe/on-set prep times; search, filter by status, and view sorted by call time.
+- **Crew & Locations (`src/Components/Crew.jsx`, `src/Components/Location.jsx`)**:
+  - Manage department crew directory, walkie channels, and set/basecamp location details.
 
-## React Compiler
+## Data Persistence
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Call sheet data is stored in the browser's `localStorage` under the key `movie_call_sheet_v1` and initialized from `src/data/initialCallSheet.js` when empty.
 
-Note: This will impact Vite dev & build performances.
-You can also try [the experimental native React Compiler support in plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md#rust-react-compiler) by using `compiler: true` in the plugin options instead of using the Babel plugin.
+## Tech Stack
 
-## Expanding the ESLint configuration
+- React 19
+- Vite 8
+- Tailwind CSS 4
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+### Scripts
+
+- `npm run dev` — Start the Vite development server
+- `npm run build` — Build for production (`dist/`)
+- `npm run lint` — Run ESLint
+- `npm run preview` — Preview the production build locally
