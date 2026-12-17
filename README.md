@@ -7,7 +7,7 @@ A mobile-friendly React + Vite + Tailwind CSS application for creating and viewi
 - **Dashboard (`src/pages/DashBoard.jsx`)**:
   - Displays the shoot day's **General Call Time**, **Shoot Date**, and **Location** in a phone-friendly masthead.
   - Builds a unified **Call Sheet Schedule (In Time Order)** combining the general call, cast call times, scenes, lunch, and estimated wrap, with quick filters (`All`, `Scenes`, `Cast`, and `+ Show Crew`).
-  - Supports **Print / Save PDF** and **Reset Sample Data**.
+  - Supports **Print / Save PDF** and **Clear All Data**.
 - **Navigation (`src/Components/Navbar.jsx`)**:
   - Responsive desktop and mobile navigation with URL hash syncing (`#dashboard`, `#cast`, `#cast-form`, `#crew`, `#scenes`, `#shoot-details`, `#locations`).
 - **Shoot Day Details (`src/Components/ShootDeatils.jsx`)**:
@@ -21,7 +21,7 @@ A mobile-friendly React + Vite + Tailwind CSS application for creating and viewi
 
 ## Data Persistence
 
-- Call sheet data is stored in the browser's `localStorage` under the key `movie_call_sheet_v1` and initialized from `src/data/initialCallSheet.js` when empty.
+- Call sheet data starts empty by default (`EMPTY_CALL_SHEET` in `src/data/initialCallSheet.js`) and is persisted in the browser's `localStorage` under the key `movie_call_sheet_v2`.
 
 ## Tech Stack
 

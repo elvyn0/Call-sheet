@@ -6,13 +6,17 @@ import Crew from '../Components/Crew'
 import SceneList from '../Components/SceneList'
 import ShootDeatils from '../Components/ShootDeatils'
 import Location from '../Components/Location'
-import { INITIAL_CALL_SHEET } from '../data/initialCallSheet'
+import { EMPTY_CALL_SHEET } from '../data/initialCallSheet'
 import {
   buildTimelineEvents,
   formatDisplayTime,
 } from '../utils/scheduleUtils'
 
-const STORAGE_KEY = 'movie_call_sheet_v1'
+const STORAGE_KEY = 'movie_call_sheet_v2'
+
+function cloneCallSheet(data) {
+  return JSON.parse(JSON.stringify(data))
+}
 const VALID_PAGES = new Set([
   'dashboard',
   'cast',
@@ -50,24 +54,20 @@ function getInitialPage() {
 function loadCallSheet() {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY)
-    if (!saved) return INITIAL_CALL_SHEET
+    if (!saved) return cloneCallSheet(EMPTY_CALL_SHEET)
     const parsed = JSON.parse(saved)
     return {
       shootDetails: {
-        ...INITIAL_CALL_SHEET.shootDetails,
+        ...EMPTY_CALL_SHEET.shootDetails,
         ...(parsed.shootDetails || {}),
       },
-      cast: Array.isArray(parsed.cast) ? parsed.cast : INITIAL_CALL_SHEET.cast,
-      crew: Array.isArray(parsed.crew) ? parsed.crew : INITIAL_CALL_SHEET.crew,
-      scenes: Array.isArray(parsed.scenes)
-        ? parsed.scenes
-        : INITIAL_CALL_SHEET.scenes,
-      locations: Array.isArray(parsed.locations)
-        ? parsed.locations
-        : INITIAL_CALL_SHEET.locations,
+      cast: Array.isArray(parsed.cast) ? parsed.cast : [],
+      crew: Array.isArray(parsed.crew) ? parsed.crew : [],
+      scenes: Array.isArray(parsed.scenes) ? parsed.scenes : [],
+      locations: Array.isArray(parsed.locations) ? parsed.locations : [],
     }
   } catch {
-    return INITIAL_CALL_SHEET
+    return cloneCallSheet(EMPTY_CALL_SHEET)
   }
 }
 
@@ -77,6 +77,7 @@ function DashBoard() {
   const [editingCast, setEditingCast] = useState(null)
   const [timelineFilter, setTimelineFilter] = useState('all')
   const [includeCrewInTimeline, setIncludeCrewInTimeline] = useState(false)
+  const [statusMessage, setStatusMessage] = useState('')
 
   useEffect(() => {
     try {
@@ -102,6 +103,7 @@ function DashBoard() {
     if (target !== 'cast-form') {
       setEditingCast(null)
     }
+    setStatusMessage('')
     setActivePage(target)
     if (window.location.hash !== `#${target}`) {
       window.location.hash = target
@@ -206,10 +208,18 @@ function DashBoard() {
     }))
   }
 
-  const handleResetDemo = () => {
-    setCallSheet(INITIAL_CALL_SHEET)
+  const handleClearAll = () => {
+    const cleared = cloneCallSheet(EMPTY_CALL_SHEET)
+    setCallSheet(cleared)
     setEditingCast(null)
-    window.localStorage.removeItem(STORAGE_KEY)
+    setTimelineFilter('all')
+    setIncludeCrewInTimeline(false)
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(cleared))
+    } catch {
+      // Ignore storage quota errors
+    }
+    setStatusMessage('All call sheet data cleared.')
   }
 
   const { shootDetails, cast, crew, scenes, locations } = callSheet
@@ -486,14 +496,21 @@ function DashBoard() {
                     </p>
                   )}
                 </div>
-                <button
-                  type="button"
-                  onClick={handleResetDemo}
-                  className="shrink-0 self-start rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 print:hidden"
-                >
-                  Reset Sample Data
-                </button>
+                <div className="flex flex-wrap gap-2 print:hidden">
+                  <button
+                    type="button"
+                    onClick={handleClearAll}
+                    className="shrink-0 rounded-lg border border-rose-200 bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50"
+                  >
+                    Clear All Data
+                  </button>
+                </div>
               </div>
+              {statusMessage && (
+                <p className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 print:hidden">
+                  {statusMessage}
+                </p>
+              )}
             </section>
           </div>
         )}

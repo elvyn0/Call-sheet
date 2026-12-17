@@ -13,8 +13,8 @@ const NAV_ITEMS = [
 function Navbar({
   activePage = 'dashboard',
   onNavigate,
-  productionTitle = 'Midnight Horizon',
-  shootDay = 'Day 01',
+  productionTitle = '',
+  shootDay = '',
 }) {
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -41,7 +41,7 @@ function Navbar({
               {productionTitle || 'Movie Call Sheet'}
             </p>
             <p className="text-xs font-medium text-amber-400">
-              Call Sheet • {shootDay}
+              {shootDay ? `Call Sheet • ${shootDay}` : 'Call Sheet'}
             </p>
           </div>
         </button>
